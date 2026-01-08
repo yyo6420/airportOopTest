@@ -11,4 +11,21 @@ export class RegularTicket {
   constructor(price) {
     this.price = price;
   }
+
+  getTicketNumber() {
+    return this.ticketNumber;
+  }
+}
+
+export class VipTicket {
+  ticketNumber = getRandomInt(2000, 2999);
+  owner = null;
+
+  constructor(price) {
+    this.price = price;
+  }
+
+  getTicketNumber() {
+    return this.ticketNumber;
+  }
 }
