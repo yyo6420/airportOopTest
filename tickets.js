@@ -1,10 +1,11 @@
-function getRandomInt(minimum, maximum) {
+export function getRandomInt(minimum, maximum) {
   const minCeiled = Math.ceil(minimum);
   const maxFloored = Math.floor(maximum);
   return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled);
 }
 
 export class RegularTicket {
+  price;
   ticketNumber;
   owner;
 
@@ -29,7 +30,8 @@ export class RegularTicket {
 
 export class VipTicket extends RegularTicket {
   benefitsList;
-  constructor(price, owner) {
+  ticketNumber;
+  constructor(price) {
     super(price, owner);
     this.ticketNumber = getRandomInt(2000, 2999);
     this.benefitsList = ["Free alcohol", "Free food", "Hot towels"];
