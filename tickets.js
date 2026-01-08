@@ -9,10 +9,10 @@ export class RegularTicket {
   ticketNumber;
   owner;
 
-  constructor(price) {
+  constructor(price, owner) {
     this.price = price;
     this.ticketNumber = getRandomInt(1000, 1999);
-    this.owner = null;
+    this.owner = owner;
   }
 
   priceValidation() {
@@ -31,7 +31,7 @@ export class RegularTicket {
 export class VipTicket extends RegularTicket {
   benefitsList;
   ticketNumber;
-  constructor(price) {
+  constructor(price, owner) {
     super(price, owner);
     this.ticketNumber = getRandomInt(2000, 2999);
     this.benefitsList = ["Free alcohol", "Free food", "Hot towels"];

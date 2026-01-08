@@ -29,20 +29,12 @@ export class Flight {
   }
 
   createRegularTicket(price) {
-    if (this.ticketList.length === this.regularTicketAmount) {
-      throw new Error("No tickets left :(");
-    }
-
-    const newRegularTicket = new RegularTicket(price);
+    const newRegularTicket = new RegularTicket(price, null);
     this.ticketList.push(newRegularTicket.ticketNumber);
   }
 
   createVipTicket(price) {
-    if (this.ticketList.length === this.vipTicketAmount) {
-      throw new Error("No tickets left :(");
-    }
-
-    const newVipTicket = new VipTicket(price);
+    const newVipTicket = new VipTicket(price, null);
     this.ticketList.push(newVipTicket.ticketNumber);
   }
 
@@ -59,3 +51,11 @@ export class Flight {
     return this.vipTicketAmount - vipTickets.length;
   }
 }
+
+// if (this.ticketList.length === this.regularTicketAmount) {
+//   throw new Error("No tickets left :(");
+// }
+
+// if (this.ticketList.length === this.vipTicketAmount) {
+//   throw new Error("No tickets left :(");
+// }
