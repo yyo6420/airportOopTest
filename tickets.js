@@ -5,11 +5,21 @@ function getRandomInt(minimum, maximum) {
 }
 
 export class RegularTicket {
-  ticketNumber = getRandomInt(1000, 1999);
-  owner = null;
+  ticketNumber;
+  owner;
 
   constructor(price) {
     this.price = price;
+    this.ticketNumber = getRandomInt(1000, 1999);
+    this.owner = null;
+  }
+
+  priceValidation() {
+    if (!this.price || isNaN(this.price)) {
+      throw Error("price must be a number");
+      return false;
+    }
+    return true;
   }
 
   getTicketNumber() {
@@ -17,15 +27,11 @@ export class RegularTicket {
   }
 }
 
-export class VipTicket {
-  ticketNumber = getRandomInt(2000, 2999);
-  owner = null;
-
-  constructor(price) {
-    this.price = price;
-  }
-
-  getTicketNumber() {
-    return this.ticketNumber;
+export class VipTicket extends RegularTicket {
+  benefitsList;
+  constructor(price, owner) {
+    super(price, owner);
+    this.ticketNumber = getRandomInt(2000, 2999);
+    this.benefitsList = ["Free alcohol", "Free food", "Hot towels"];
   }
 }
