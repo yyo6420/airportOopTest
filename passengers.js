@@ -22,3 +22,11 @@ export class RegularPassenger {
     return true;
   }
 }
+
+export class StudentPassenger extends RegularPassenger {
+  studyPlace;
+  constructor(name, id, money, studyPlace) {
+    super(name, id, money);
+    this.studyPlace = studyPlace;
+  }
+}
